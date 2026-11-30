@@ -1,0 +1,58 @@
+{
+  "candidate": "warm-start",
+  "rank": [
+    2,
+    -90.0,
+    -53.8
+  ],
+  "scenarios": [
+    {
+      "trial": "warm-start",
+      "seed": 1,
+      "angle_deg": 3,
+      "speed": 0.38,
+      "success": true,
+      "clean": true,
+      "release_samples": 150,
+      "peak_release_tilt": 17.2,
+      "desk_contact": false,
+      "report": "SWIVEL peak=5.64deg"
+    },
+    {
+      "trial": "warm-start",
+      "seed": 1,
+      "angle_deg": 7,
+      "speed": 0.38,
+      "success": false,
+      "clean": false,
+      "release_samples": 0,
+      "peak_release_tilt": 90.0,
+      "desk_contact": false,
+      "report": "SWIVEL peak=86.53deg"
+    },
+    {
+      "trial": "warm-start",
+      "seed": 4,
+      "angle_deg": 3,
+      "speed": 0.38,
+      "success": true,
+      "clean": true,
+      "release_samples": 150,
+      "peak_release_tilt": 18.0,
+      "desk_contact": false,
+      "report": "SWIVEL peak=4.72deg"
+    },
+    {
+      "trial": "warm-start",
+      "seed": 4,
+      "angle_deg": 7,
+      "speed": 0.38,
+      "success": false,
+      "clean": false,
+      "release_samples": 0,
+      "peak_release_tilt": 90.0,
+      "desk_contact": false,
+      "report": "SWIVEL peak=104.55deg"
+    }
+  ]
+}
