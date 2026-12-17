@@ -84,6 +84,7 @@ For a better policy (v11 and later):
 media/      videos (mjlab, 512 robots; hand close-up) and the video thumbnail
 policies/   trained ONNX policies (the joint order, gains and observation layout are stored in each file)
 deploy/     deploy code, AprilTag perception, tag layouts, MuJoCo scene (see deploy/README.md)
+hardware/   3D-printed chair-push gripper: design + measurement checklist (see hardware/gripper/README.md)
 ```
 
 ## Policies
