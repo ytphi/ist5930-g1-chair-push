@@ -2,3 +2,11 @@ __pycache__/
 .venv/
 *.mp4
 *.jsonl
+
+# Third-party 3D models we may not redistribute (see ASSETS.md)
+*.fbx
+*.rfa
+*.glb
+*.gltf
+shortcut_chair.stl
+Shortcut_5star_chair*.obj
