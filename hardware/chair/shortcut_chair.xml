@@ -1,0 +1,62 @@
+<mujoco model="steelcase_shortcut_5star_chair">
+  <!-- Steelcase Shortcut 5-star chair (SHCT5ACH). Units: meters, kg. Z up.
+       Origin = floor under the swivel post. -Y = front edge of seat, +Y = backrest.
+       Collision = simple primitives (fast, stable). The Steelcase visual mesh is NOT included (see README).
+       Masses are ESTIMATES (total ~9 kg, from ~23 lb shipping weight incl. box). Weigh the real chair and scale. -->
+  <compiler angle="degree" meshdir="."/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <asset>
+    <!-- Optional visual mesh (not in this repo, see README): uncomment after adding shortcut_chair.stl
+    <mesh name="chair_visual" file="shortcut_chair.stl"/> -->
+    <texture name="grid" type="2d" builtin="checker" rgb1=".85 .85 .85" rgb2=".7 .7 .7" width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="8 8"/>
+    <material name="shell" rgba="0.30 0.42 0.62 1"/>
+    <material name="colmat" rgba="0.30 0.42 0.62 1"/>
+  </asset>
+  <default>
+    <default class="col">
+      <geom contype="1" conaffinity="1" group="0" material="colmat" friction="0.6 0.005 0.0001"/>
+    </default>
+    <default class="caster">
+      <!-- casters roll in real life; low sliding friction approximates that. priority=1 makes this friction win over the floor (MuJoCo otherwise uses the larger of the two) -->
+      <geom type="sphere" priority="1" size="0.0315" contype="1" conaffinity="1" group="0" material="colmat" friction="0.08 0.005 0.0001" mass="0.15"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos="0 -1.5 2.5" dir="0 0.5 -1"/>
+    <geom name="floor" type="plane" size="5 5 0.1" material="grid"/>
+    <body name="chair" pos="0 0 0">
+      <freejoint name="chair_free"/>
+      <!-- Optional visual mesh, see README:
+      <geom name="visual" type="mesh" mesh="chair_visual" material="shell" contype="0" conaffinity="0" group="1" mass="0"/> -->
+      <!-- base -->
+      <geom name="caster0" class="caster" pos="-0.0010 -0.3185 0.0315"/>
+      <geom name="caster1" class="caster" pos="-0.3145 -0.0920 0.0315"/>
+      <geom name="caster2" class="caster" pos="0.3140 -0.0885 0.0315"/>
+      <geom name="caster3" class="caster" pos="-0.1885 0.2785 0.0315"/>
+      <geom name="caster4" class="caster" pos="0.1915 0.2805 0.0315"/>
+      <geom name="arm0" class="col" type="capsule" size="0.018" fromto="0 0 0.135 -0.0009 -0.3026 0.09" mass="0.6"/>
+      <geom name="arm1" class="col" type="capsule" size="0.018" fromto="0 0 0.135 -0.2988 -0.0874 0.09" mass="0.6"/>
+      <geom name="arm2" class="col" type="capsule" size="0.018" fromto="0 0 0.135 0.2983 -0.0841 0.09" mass="0.6"/>
+      <geom name="arm3" class="col" type="capsule" size="0.018" fromto="0 0 0.135 -0.1791 0.2645 0.09" mass="0.6"/>
+      <geom name="arm4" class="col" type="capsule" size="0.018" fromto="0 0 0.135 0.1819 0.2664 0.09" mass="0.6"/>
+      <geom name="hub" class="col" type="cylinder" size="0.05 0.04" pos="0 0 0.135" mass="0.8"/>
+      <geom name="post" class="col" type="cylinder" size="0.016 0.13" pos="0 0 0.305" mass="1.0"/>
+      <!-- seat -->
+      <geom name="mechanism" class="col" type="box" size="0.13 0.13 0.032" pos="0 -0.022 0.432" mass="1.2"/>
+      <geom name="seat" class="col" type="box" size="0.257 0.21 0.035" pos="0 -0.074 0.47" mass="1.6"/>
+      <!-- backrest with the hand-hole left open (hole ~0.20 wide, z 0.535-0.665) -->
+      <geom name="back_bottom" class="col" type="box" size="0.26 0.02 0.0175" pos="0 0.175 0.5175" mass="0.2"/>
+      <geom name="back_left"   class="col" type="box" size="0.08 0.02 0.0725" pos="-0.18 0.175 0.6075" mass="0.25"/>
+      <geom name="back_right"  class="col" type="box" size="0.08 0.02 0.0725" pos="0.18 0.175 0.6075" mass="0.25"/>
+      <geom name="back_top"    class="col" type="box" size="0.25 0.025 0.012" pos="0 0.18 0.672" mass="0.1"/>
+      <geom name="back_upper"  class="col" type="box" size="0.22 0.02 0.092" pos="0 0.225 0.77" euler="-24 0 0" mass="0.4"/>
+      <geom name="elbow_left"  class="col" type="box" size="0.07 0.09 0.01" pos="-0.24 0.14 0.68" mass="0.1"/>
+      <geom name="elbow_right" class="col" type="box" size="0.07 0.09 0.01" pos="0.24 0.14 0.68" mass="0.1"/>
+      <!-- handy reference points for grasp planning -->
+      <site name="handhole_center" pos="0 0.175 0.60" size="0.015" rgba="0 1 0 1"/>
+      <site name="back_top_center" pos="0 0.27 0.85" size="0.015" rgba="0 1 0 1"/>
+      <site name="seat_top_center" pos="0 -0.074 0.505" size="0.015" rgba="0 1 0 1"/>
+    </body>
+  </worldbody>
+</mujoco>

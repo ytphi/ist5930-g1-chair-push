@@ -1,0 +1,5 @@
+# Steelcase mesh is copyrighted: keep local copies out of git
+*.stl
+*.obj
+*.fbx
+*.rfa
